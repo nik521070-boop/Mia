@@ -315,7 +315,7 @@ async function renderStory() {
   }
   if (notes.length) list("Что ей запомнилось", notes);
   if (hers.length) list("Что ты о ней знаешь", hers);
-  if (jokes.length) list("Ваши шутки", jokes);
+  if (jokes.length) list("Ваши словечки и шутки", jokes);
   if (!firsts.length && !notes.length && !hers.length && !jokes.length) {
     const el = document.createElement("div");
     el.className = "dark-card";
