@@ -293,11 +293,14 @@ async function renderStory() {
   const d = Math.max(1, data.d || 1);
   document.getElementById("st-days").textContent = d;
   document.getElementById("st-days-word").textContent = plural(d, "день", "дня", "дней") + " знакомства";
-  const a = data.a || 0;
-  document.getElementById("st-since").textContent =
-    "с " + data.s + (a > 1 && a < d ? " · переписывались " + a + " " + plural(a, "день", "дня", "дней") : "");
+  document.getElementById("st-since").textContent = "с " + data.s;
 
-  const firsts = data.f || [], notes = data.m || [], jokes = data.j || [];
+  const firsts = data.f || [], notes = data.m || [], hers = data.h || [], jokes = data.j || [];
+  const list = (title, items) => {
+    const el = block(title);
+    items.forEach(t => { const n = document.createElement("div"); n.className = "note"; n.textContent = t; el.appendChild(n); });
+    root.appendChild(el);
+  };
   if (firsts.length) {
     const el = block("Впервые");
     firsts.forEach(([what, when]) => {
@@ -310,20 +313,13 @@ async function renderStory() {
     });
     root.appendChild(el);
   }
-  if (notes.length) {
-    const el = block("Что ей запомнилось", "её словами");
-    notes.forEach(t => { const n = document.createElement("div"); n.className = "note"; n.textContent = t; el.appendChild(n); });
-    root.appendChild(el);
-  }
-  if (jokes.length) {
-    const el = block("Ваши шутки");
-    jokes.forEach(t => { const n = document.createElement("div"); n.className = "note"; n.textContent = t; el.appendChild(n); });
-    root.appendChild(el);
-  }
-  if (!firsts.length && !notes.length && !jokes.length) {
+  if (notes.length) list("Что ей запомнилось", notes);
+  if (hers.length) list("Что ты о ней знаешь", hers);
+  if (jokes.length) list("Ваши шутки", jokes);
+  if (!firsts.length && !notes.length && !hers.length && !jokes.length) {
     const el = document.createElement("div");
     el.className = "dark-card";
-    el.innerHTML = '<div class="big">Всё только начинается</div><div class="sub">Здесь будет копиться ваше: что случилось впервые, что ей запомнилось, ваши шутки.</div>';
+    el.innerHTML = '<div class="big">Всё только начинается</div><div class="sub">Здесь будет копиться ваше: что случилось впервые, что ей запомнилось, что ты о ней узнал, ваши шутки.</div>';
     root.appendChild(el);
   }
 }
