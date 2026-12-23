@@ -108,57 +108,25 @@
   .choice button.on { background: var(--dark); color: var(--on-dark); }
   .fineprint { font-size: 12px; line-height: 1.45; color: var(--muted); margin: 18px 6px 0; }
 
-  /* Карточка с внутренней панелью (как карточка с датой на референсе) */
-  .portrait { background: var(--card); border-radius: 34px; padding: 10px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; position: relative; overflow: hidden; }
-  .panel { background: var(--panel); border-radius: 26px; padding: 22px 20px 18px; position: relative; overflow: hidden; }
-  .panel .glow {
-    position: absolute; width: 230px; height: 230px; border-radius: 50%; right: -70px; bottom: -90px;
-    background: radial-gradient(circle, var(--sun-2), var(--sun-1) 45%, transparent 70%); filter: blur(30px); opacity: .55;
-    transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+  /* Журнал «Наша история» */
+  .story-head { padding: 30px 24px 26px; position: relative; overflow: hidden; }
+  .story-head .kicker { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .story-head .days { font-weight: 300; font-size: 76px; line-height: .9; letter-spacing: -.04em; }
+  .story-head .days-word { font-weight: 300; font-size: 26px; line-height: 1.1; margin-top: 6px; }
+  .story-head .since { color: var(--muted); font-size: 15px; margin-top: 14px; }
+  .story-head .glow {
+    position: absolute; width: 230px; height: 230px; border-radius: 50%; right: -80px; top: -70px;
+    background: radial-gradient(circle, var(--sun-2), var(--sun-1) 45%, transparent 70%); filter: blur(34px); opacity: .5;
   }
-  .panel > * { position: relative; }
-  .portrait .meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
-  .portrait .meta b { font-weight: 400; color: var(--ink); }
-  .title { font-weight: 300; font-size: 44px; line-height: 1; letter-spacing: -.025em; margin: 0; transition: opacity .3s, filter .3s, transform .3s; }
-  .title.swap { opacity: 0; filter: blur(6px); transform: translateY(6px); }
-  .desc { color: var(--muted); font-size: 15px; margin: 10px 0 0; min-height: 44px; }
-
-  .chat { display: flex; flex-direction: column; gap: 5px; padding: 6px 10px 12px; min-height: 172px; }
-  .msg { max-width: 84%; padding: 9px 15px; border-radius: 22px; font-size: 15.5px; line-height: 1.35; animation: bubble .45s cubic-bezier(.3, 1.4, .5, 1) both; }
-  .msg.out { align-self: flex-end; background: var(--dark); color: var(--on-dark); margin-bottom: 8px; border-bottom-right-radius: 8px; }
-  .msg.in { align-self: flex-start; background: var(--panel); border-bottom-left-radius: 8px; }
-  .msg.in + .msg.in { border-top-left-radius: 8px; }
-  .typing { align-self: flex-start; background: var(--panel); border-radius: 22px; padding: 14px 16px; display: flex; gap: 5px; animation: bubble .3s ease both; }
-  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .3; animation: dot 1s infinite; }
-  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
-  @keyframes dot { 0%, 60%, 100% { opacity: .2; transform: none; } 30% { opacity: .7; transform: translateY(-3px); } }
-  @keyframes bubble { from { opacity: 0; transform: scale(.92) translateY(4px); } to { opacity: 1; transform: none; } }
-
-  /* Ползунки: тонкая линия и жемчужный шар */
-  .sliders { padding: 26px 22px 8px; }
-  .slider { margin-bottom: 24px; }
-  .slider .ends { display: flex; justify-content: space-between; font-size: 15px; margin: 0 2px 6px; }
-  .slider .ends span { color: var(--muted); transition: color .25s; }
-  .slider .ends span.on { color: var(--ink); }
-  .track { position: relative; height: 44px; }
-  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: var(--line); border-radius: 2px; }
-  .track .fill { position: absolute; left: 0; top: 50%; height: 2px; transform: translateY(-50%); background: linear-gradient(90deg, var(--sun-1), var(--sun-2)); border-radius: 2px; pointer-events: none; }
-  input[type=range] { position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
-  input[type=range]::-webkit-slider-runnable-track { height: 44px; background: transparent; }
-  input[type=range]::-moz-range-track { height: 44px; background: transparent; }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 34px; height: 34px; margin-top: 5px; border-radius: 50%;
-    background: radial-gradient(circle at 36% 28%, #FFFFFF 0 30%, #F3EEE9 55%, #F6B27C 88%, #F08A42 100%);
-    box-shadow: 0 10px 18px -8px rgba(240, 132, 58, .7), 0 2px 4px rgba(90, 60, 30, .18);
-    transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
-  }
-  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.16); }
-  input[type=range]::-moz-range-thumb {
-    width: 34px; height: 34px; border: 0; border-radius: 50%;
-    background: radial-gradient(circle at 36% 28%, #FFFFFF 0 30%, #F3EEE9 55%, #F6B27C 88%, #F08A42 100%);
-    box-shadow: 0 10px 18px -8px rgba(240, 132, 58, .7);
-  }
-  input[type=range]:focus-visible { outline: none; }
+  .story-head > * { position: relative; }
+  .block { background: var(--card); border-radius: 30px; padding: 22px 22px 8px; margin-top: 12px; box-shadow: var(--shadow); }
+  .block h2 { font-weight: 400; font-size: 14px; color: var(--muted); margin: 0 0 14px; letter-spacing: .01em; }
+  .block .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 0 0 14px; font-size: 16.5px; line-height: 1.3; }
+  .block .row .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .block .note { padding: 0 0 16px; font-size: 16.5px; line-height: 1.4; }
+  .block .note + .note { border-top: 1px solid var(--line); padding-top: 16px; }
+  .block .hint { color: var(--muted); font-size: 13px; margin: -6px 0 14px; }
+  .empty { color: var(--muted); font-size: 16px; line-height: 1.45; padding: 4px 2px 0; }
 
   /* Чёрная карточка-акцент */
   .dark-card { background: var(--dark); color: var(--on-dark); border-radius: 30px; padding: 22px 22px 20px; margin-top: 12px; }
@@ -206,7 +174,7 @@
   <section class="screen" id="about">
     <div class="glass">
       <h1>Знакомство</h1>
-      <p class="lead">Пара слов о тебе — и можно писать Мие.</p>
+      <p class="lead">Пара слов о тебе, и можно писать Мие.</p>
 
       <label class="pill-field">
         <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
@@ -233,24 +201,16 @@
     </div>
   </section>
 
-  <!-- Шаг 2: какая она -->
-  <section class="screen" id="her">
-    <div class="portrait" aria-live="polite">
-      <div class="panel">
-        <div class="glow" id="glow"></div>
-        <div class="meta"><b>Мия, 24</b><span id="her-kicker">какая она</span></div>
-        <div class="title" id="title">Как в жизни</div>
-        <p class="desc" id="desc"></p>
-      </div>
-      <div class="chat" id="chat"></div>
+  <!-- Журнал «Наша история»: открывается с кнопки меню после знакомства -->
+  <section class="screen" id="story">
+    <div class="glass story-head">
+      <div class="glow"></div>
+      <div class="kicker">ты и Мия</div>
+      <div class="days" id="st-days"></div>
+      <div class="days-word" id="st-days-word"></div>
+      <div class="since" id="st-since"></div>
     </div>
-
-    <div class="glass sliders" id="sliders"></div>
-
-    <div class="dark-card" id="settings-note" hidden>
-      <div class="big">Не сразу</div>
-      <div class="sub">Люди не меняются за один день: новые черты будут проявляться постепенно, в течение недели.</div>
-    </div>
+    <div id="st-blocks"></div>
   </section>
 
   <!-- Вне Telegram: показываем, что ушло бы боту -->
@@ -277,8 +237,8 @@ const tg = window.Telegram && window.Telegram.WebApp;
 const inTelegram = !!(tg && (tg.initData || (tg.platform && tg.platform !== "unknown")));
 const haptic = inTelegram && tg.HapticFeedback ? tg.HapticFeedback : null;
 const params = new URLSearchParams(location.search);
-// Он уже представлялся: второй раз не спрашиваем имя и возраст, только характер.
-// Знаем об этом из ссылки (бот передаёт, что помнит) или из памяти мини-эпа на этом телефоне
+// Два режима: знакомство (имя, пол, дата рождения) и журнал «Наша история» (его присылает бот в адресе).
+// Характер у Мии один, его не выбирают
 const PROFILE_KEY = "mia_profile";
 function savedProfile() {
   try {
@@ -289,7 +249,8 @@ function savedProfile() {
 const urlProfile = params.get("name") && params.get("gender") && params.get("birthdate")
   ? { name: params.get("name"), gender: params.get("gender"), birthdate: params.get("birthdate") } : null;
 const profile = urlProfile || savedProfile();
-const mode = params.get("mode") === "settings" || profile ? "settings" : "onboarding";
+// "settings" присылал старый бот с кнопки «Характер Мии»: теперь это тоже журнал
+const mode = ["story", "settings"].includes(params.get("mode")) ? "story" : "onboarding";
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 // ---------- тема ----------
@@ -301,147 +262,91 @@ if (inTelegram) {
   tg.MainButton.hide();  // своя кнопка в стиле приложения
 }
 
-// ---------- характер ----------
-const SLIDERS = [
-  { key: "edge",     left: "мягкая",     right: "дерзкая" },
-  { key: "openness", left: "сдержанная", right: "открытая" },
-  { key: "energy",   left: "спокойная",  right: "энергичная" },
-  { key: "playful",  left: "серьёзная",  right: "игривая" },
-];
-// Короткие описания по зонам: 0–33, 34–66, 67–100 (совпадают по смыслу с bot/persona.py)
-const TRAITS = {
-  edge:     ["мягкая и бережная", "добрая, но честная", "колкая и острая на язык"],
-  openness: ["подпускает медленно", "раскрывается постепенно", "открытая и эмоциональная"],
-  energy:   ["пишет спокойно и размеренно", "пишет в обычном темпе", "пишет очередями, много эмоций"],
-  playful:  ["любит глубокие разговоры", "шутит в меру", "много шутит и дурачится"],
-};
-const PREVIEWS = {
-  "Как в жизни":  ["привет)", "да норм, клиент опять с правками, но жить можно", "а у тебя как?"],
-  "Нежная":       ["привеет", "день немного тяжёлый, но твоё сообщение его спасло 🥲"],
-  "С характером": ["ну привет", "день как день. клиент бесит, кот бесит", "ты пока не бесишь, держись"],
-  "Колючка":      ["привет", "нормально", "а ты всем так пишешь или мне повезло?"],
-  "Солнышко":     ["ПРИВЕТ", "ты не поверишь что сегодня было", "короче садись, это надолго 😭"],
-  "Тихая":        ["привет", "спокойно. весь день рисовала, сейчас пью чай", "а у тебя?"],
-  "Огонёк":       ["ааа привет", "день бешеный!!", "расскажу всё, только сначала ты"],
-};
-
-const zone = v => (v <= 33 ? 0 : v <= 66 ? 1 : 2);
-const clamp = v => Math.max(0, Math.min(100, Math.round(Number(v))));
-
 const state = {
-  name: params.get("name") || "",
-  gender: params.get("gender") || "",
-  birthdate: params.get("birthdate") || "",
-  sliders: Object.fromEntries(SLIDERS.map(s => [s.key, params.has(s.key) ? clamp(params.get(s.key)) : 50])),
+  name: params.get("name") || (profile && profile.name) || "",
+  gender: params.get("gender") || (profile && profile.gender) || "",
+  birthdate: params.get("birthdate") || (profile && profile.birthdate) || "",
 };
 
-function archetype(s) {
-  if (s.edge >= 67 && s.openness <= 33) return "Колючка";
-  if (s.edge <= 33 && s.openness >= 67 && s.playful >= 67) return "Солнышко";
-  if (s.edge >= 67) return "С характером";
-  if (s.energy >= 67) return "Огонёк";
-  if (s.openness <= 33) return "Тихая";
-  if (s.edge <= 33 || s.openness >= 67) return "Нежная";
-  return "Как в жизни";
+// ---------- журнал ----------
+function plural(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
 }
 
-function description(s) {
-  const text = SLIDERS.map(({ key }) => TRAITS[key][zone(s[key])]).join(", ");
-  return text.charAt(0).toUpperCase() + text.slice(1) + ".";
+// Журнал едет в адресе сжатым: base64url → zlib → JSON
+async function readStory() {
+  const packed = params.get("h");
+  if (!packed) return null;
+  try {
+    const bin = atob(packed.replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+    return JSON.parse(await new Response(stream).text());
+  } catch (e) { return null; }
 }
 
-// Солнце и свечение мягко следуют за характером: теплее и ярче — когда она энергичнее и открытее
-function moveLight() {
-  const s = state.sliders;
-  const sun = document.getElementById("sun");
-  const glow = document.getElementById("glow");
-  sun.style.transform = `translate(${(50 - s.edge) * 0.6}px, ${(50 - s.energy) * 1.2}px) scale(${0.85 + s.openness / 300})`;
-  glow.style.transform = `translate(${(50 - s.playful) * 0.5}px, ${(50 - s.energy) * 0.4}px) scale(${0.8 + s.energy / 250})`;
-}
-
-// ---------- портрет: название перетекает, она «печатает» и отвечает ----------
-let lastTitle = null;
-let chatTimer = null;
-function renderPortrait() {
-  const s = state.sliders;
-  const title = archetype(s);
-  document.getElementById("desc").textContent = description(s);
-  moveLight();
-  if (title === lastTitle) return;
-  const first = lastTitle === null;
-  lastTitle = title;
-
-  const titleEl = document.getElementById("title");
-  if (first) titleEl.textContent = title;
-  else {
-    titleEl.classList.add("swap");
-    setTimeout(() => { titleEl.textContent = title; titleEl.classList.remove("swap"); }, 180);
+function block(title, hint) {
+  const el = document.createElement("div");
+  el.className = "block";
+  const h = document.createElement("h2");
+  h.textContent = title;
+  el.appendChild(h);
+  if (hint) {
+    const p = document.createElement("div");
+    p.className = "hint";
+    p.textContent = hint;
+    el.appendChild(p);
   }
-
-  clearTimeout(chatTimer);
-  const chat = document.getElementById("chat");
-  chat.innerHTML = "";
-  const out = document.createElement("div");
-  out.className = "msg out";
-  out.textContent = "привет) как день?";
-  chat.appendChild(out);
-  const typing = document.createElement("div");
-  typing.className = "typing";
-  typing.innerHTML = "<i></i><i></i><i></i>";
-  chat.appendChild(typing);
-
-  const lines = PREVIEWS[title];
-  let i = 0;
-  const step = () => {
-    if (i === 0) typing.remove();
-    const m = document.createElement("div");
-    m.className = "msg in";
-    m.textContent = lines[i++];
-    chat.appendChild(m);
-    if (i < lines.length) chatTimer = setTimeout(step, 420);
-  };
-  chatTimer = setTimeout(step, first ? 500 : 650);
+  return el;
 }
 
-function buildSliders() {
-  const root = document.getElementById("sliders");
-  SLIDERS.forEach(({ key, left, right }) => {
-    const wrap = document.createElement("div");
-    wrap.className = "slider";
-    wrap.innerHTML = `
-      <div class="ends"><span>${left}</span><span>${right}</span></div>
-      <div class="track">
-        <div class="fill"></div>
-        <input type="range" min="0" max="100" step="1" aria-label="${left} — ${right}">
-      </div>`;
-    const input = wrap.querySelector("input");
-    const fill = wrap.querySelector(".fill");
-    const [l, r] = wrap.querySelectorAll(".ends span");
-    let lastZone = zone(state.sliders[key]);
-    let lastTick = Math.round(state.sliders[key] / 10);
-    const paint = () => {
-      const v = state.sliders[key];
-      // Линия доходит до центра шара (шар 34px, ход — ширина минус 34px)
-      fill.style.width = `calc(${v / 100} * (100% - 34px) + 17px)`;
-      l.classList.toggle("on", v <= 33);
-      r.classList.toggle("on", v >= 67);
-    };
-    input.value = state.sliders[key];
-    input.addEventListener("input", () => {
-      const v = clamp(input.value);
-      state.sliders[key] = v;
-      // Лёгкий щелчок каждые 10 делений, заметнее — при смене зоны
-      const z = zone(v);
-      const tick = Math.round(v / 10);
-      if (z !== lastZone) { lastZone = z; haptic && haptic.impactOccurred("medium"); }
-      else if (tick !== lastTick) { haptic && haptic.impactOccurred("soft"); }
-      lastTick = tick;
-      paint();
-      renderPortrait();
+async function renderStory() {
+  const data = await readStory();
+  const root = document.getElementById("st-blocks");
+  root.innerHTML = "";
+  if (!data) {
+    document.getElementById("st-days").textContent = "";
+    document.getElementById("st-days-word").textContent = "Ваша история";
+    document.getElementById("st-since").textContent = "Она появится здесь, когда вы начнёте переписываться.";
+    return;
+  }
+  const d = Math.max(1, data.d || 1);
+  document.getElementById("st-days").textContent = d;
+  document.getElementById("st-days-word").textContent = plural(d, "день", "дня", "дней") + " знакомства";
+  const a = data.a || 0;
+  document.getElementById("st-since").textContent =
+    "с " + data.s + (a > 1 && a < d ? " · переписывались " + a + " " + plural(a, "день", "дня", "дней") : "");
+
+  const firsts = data.f || [], notes = data.m || [], jokes = data.j || [];
+  if (firsts.length) {
+    const el = block("Впервые");
+    firsts.forEach(([what, when]) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      const l = document.createElement("span"); l.textContent = what;
+      const r = document.createElement("span"); r.className = "when"; r.textContent = when;
+      row.append(l, r);
+      el.appendChild(row);
     });
-    paint();
-    root.appendChild(wrap);
-  });
+    root.appendChild(el);
+  }
+  if (notes.length) {
+    const el = block("Что ей запомнилось", "её словами");
+    notes.forEach(t => { const n = document.createElement("div"); n.className = "note"; n.textContent = t; el.appendChild(n); });
+    root.appendChild(el);
+  }
+  if (jokes.length) {
+    const el = block("Ваши шутки");
+    jokes.forEach(t => { const n = document.createElement("div"); n.className = "note"; n.textContent = t; el.appendChild(n); });
+    root.appendChild(el);
+  }
+  if (!firsts.length && !notes.length && !jokes.length) {
+    const el = document.createElement("div");
+    el.className = "dark-card";
+    el.innerHTML = '<div class="big">Всё только начинается</div><div class="sub">Здесь будет копиться ваше: что случилось впервые, что ей запомнилось, ваши шутки.</div>';
+    root.appendChild(el);
+  }
 }
 
 // ---------- шаг «о тебе» ----------
@@ -470,7 +375,7 @@ function aboutValid() {
 }
 
 // ---------- навигация ----------
-const order = mode === "settings" ? ["her"] : ["about", "her"];
+const order = mode === "story" ? ["story"] : ["about"];
 let current = 0;
 const cta = document.getElementById("cta");
 
@@ -485,8 +390,7 @@ function show(i) {
 }
 
 function buttonText() {
-  if (order[current] === "about") return "Дальше";
-  return mode === "settings" ? "Сохранить" : "Готово";
+  return mode === "story" ? "Написать Мие" : "Готово";
 }
 
 function canProceed() {
@@ -501,19 +405,20 @@ function updateButton() {
 function next() {
   if (!canProceed()) return;
   haptic && haptic.impactOccurred("light");
-  if (current < order.length - 1) { show(current + 1); return; }
+  if (mode === "story") {
+    const link = "https://t.me/" + (params.get("u") || "");
+    if (inTelegram && tg.openTelegramLink) tg.openTelegramLink(link); else location.href = link;
+    return;
+  }
   submit();
 }
 
 function submit() {
-  const payload = { mode, sliders: state.sliders };
-  try { payload.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}  // часовой пояс для её распорядка
-  if (mode === "onboarding") {
-    Object.assign(payload, { name: state.name, gender: state.gender, birthdate: state.birthdate });
-    try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: state.name, gender: state.gender, birthdate: state.birthdate })); } catch (e) {}
-  } else if (profile) {
-    Object.assign(payload, profile);  // бот мог забыть (или знакомство было пропущено): напоминаем, кто это
-  }
+  // sliders — для бота старой версии, который без них не принимает знакомство; новый их не читает
+  const payload = { mode: "onboarding", name: state.name, gender: state.gender, birthdate: state.birthdate,
+                    sliders: { edge: 50, openness: 50, energy: 50, playful: 50 } };
+  try { payload.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}  // часовой пояс его телефона
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: state.name, gender: state.gender, birthdate: state.birthdate })); } catch (e) {}
   if (inTelegram) {
     haptic && haptic.notificationOccurred("success");
     tg.sendData(JSON.stringify(payload));  // Telegram сам закроет мини-эп
@@ -526,11 +431,6 @@ function submit() {
 
 cta.addEventListener("click", next);
 if (inTelegram) tg.BackButton.onClick(() => current > 0 && show(current - 1));
-
-if (mode === "settings") {
-  document.getElementById("her-kicker").textContent = "её характер";
-  document.getElementById("settings-note").hidden = false;
-}
 
 /* Знак «Двое»: два круга сближаются, в пересечении загорается свет.
    Пересечение — это залитый левый круг, обрезанный по правому (clipPath), поэтому форма света
@@ -623,8 +523,10 @@ const MiaMark = (() => {
   return { play, still };
 })();
 
-buildSliders();
-renderPortrait();
+if (mode === "story") {
+  renderStory();
+  if (!params.get("u")) document.querySelector(".cta").style.display = "none";
+}
 show(0);
 MiaMark.play(document.querySelector(".brand .mia-mark"), { delay: 250 });
 </script>
