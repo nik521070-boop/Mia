@@ -107,10 +107,15 @@
   .story-head .since { color: var(--muted); font-size: 15px; margin-top: 14px; }
   .block { background: var(--card); border-radius: 30px; padding: 22px 22px 8px; margin-top: 12px; box-shadow: var(--shadow); }
   .block h2 { font-weight: 400; font-size: 14px; color: var(--muted); margin: 0 0 14px; letter-spacing: .01em; }
-  .block .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 0 0 14px; font-size: 16.5px; line-height: 1.3; }
-  .block .row .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .block .note { padding: 0 0 16px; font-size: 16.5px; line-height: 1.4; }
   .block .note + .note { border-top: 1px solid var(--line); padding-top: 16px; }
+  .block .note.fresh { position: relative; padding-right: 26px; }
+  .block .note.fresh::after {
+    content: ""; position: absolute; right: 4px; bottom: calc(16px + .7em - 4px); width: 8px; height: 8px; border-radius: 50%;
+    background: #FF00FF; box-shadow: 0 0 10px 2px rgba(255, 0, 255, .6);
+  }
+  .block .word { font-size: 19px; }
+  .block .about { color: var(--muted); font-size: 15px; margin-top: 2px; }
   .block .hint { color: var(--muted); font-size: 13px; margin: -6px 0 14px; }
   .empty { color: var(--muted); font-size: 16px; line-height: 1.45; padding: 4px 2px 0; }
 
@@ -290,36 +295,36 @@ async function renderStory() {
     document.getElementById("st-since").textContent = "Она появится здесь, когда вы начнёте переписываться.";
     return;
   }
-  const d = Math.max(1, data.d || 1);
+  const now = Date.now() / 1000;
+  const d = Math.max(1, data.t ? Math.floor((now - data.t) / 86400) + 1 : data.d || 1);
   document.getElementById("st-days").textContent = d;
   document.getElementById("st-days-word").textContent = plural(d, "день", "дня", "дней") + " знакомства";
   document.getElementById("st-since").textContent = "с " + data.s;
 
-  const firsts = data.f || [], notes = data.m || [], hers = data.h || [], jokes = data.j || [];
-  const list = (title, items) => {
+  // Розовый огонёк у того, что появилось или уточнилось за последнюю неделю
+  const note = (text, added, word) => {
+    const n = document.createElement("div");
+    n.className = "note" + (added && now - added < 7 * 86400 ? " fresh" : "");
+    if (word) {
+      const w = document.createElement("div"); w.className = "word"; w.textContent = word;
+      const t = document.createElement("div"); t.className = "about"; t.textContent = text;
+      n.append(w, t);
+    } else n.textContent = text;
+    return n;
+  };
+  const list = (title, notes) => {
+    if (!notes.length) return;
     const el = block(title);
-    items.forEach(t => { const n = document.createElement("div"); n.className = "note"; n.textContent = t; el.appendChild(n); });
+    el.append(...notes);
     root.appendChild(el);
   };
-  if (firsts.length) {
-    const el = block("Впервые");
-    firsts.forEach(([what, when]) => {
-      const row = document.createElement("div");
-      row.className = "row";
-      const l = document.createElement("span"); l.textContent = what;
-      const r = document.createElement("span"); r.className = "when"; r.textContent = when;
-      row.append(l, r);
-      el.appendChild(row);
-    });
-    root.appendChild(el);
-  }
-  if (notes.length) list("Что ей запомнилось", notes);
-  if (hers.length) list("Что ты о ней знаешь", hers);
-  if (jokes.length) list("Ваши словечки и шутки", jokes);
-  if (!firsts.length && !notes.length && !hers.length && !jokes.length) {
+  list("Что она знает о тебе", (data.him || []).map(([t, n]) => note(t, n)));
+  list("Что ты знаешь о ней", (data.her || []).map(([t, n]) => note(t, n)));
+  list("Ваши словечки", (data.w || []).map(([w, t, n]) => note(t, n, w)));
+  if (!root.children.length) {
     const el = document.createElement("div");
     el.className = "dark-card";
-    el.innerHTML = '<div class="big">Всё только начинается</div><div class="sub">Здесь будет копиться ваше: что случилось впервые, что ей запомнилось, что ты о ней узнал, ваши шутки.</div>';
+    el.innerHTML = '<div class="big">Всё только начинается</div><div class="sub">Через несколько дней здесь появится, что она о тебе запомнила и что ты узнал о ней.</div>';
     root.appendChild(el);
   }
 }
